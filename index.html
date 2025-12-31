@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Latihan Data Nilai Mahasiswa</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#d9dee2; /* abu-abu kebiruan */
+    margin:0;
+    padding:30px;
+}
+
+/* JUDUL */
+.header{
+    font-size:40px;
+    color:#444;
+    margin-bottom:20px;
+}
+
+/* CONTAINER */
+.container{
+    display:flex;
+    gap:20px;
+}
+
+/* BOX */
+.box{
+    background:#dfe8cc; /* hijau pastel */
+    border:1px solid #666;
+    padding:15px;
+    width:50%;
+}
+
+/* GARIS */
+.garis{
+    font-family:"Courier New", monospace;
+    font-size:14px;
+    overflow:hidden;
+    white-space:nowrap;
+}
+
+/* JUDUL BOX */
+.judul{
+    text-align:center;
+    font-weight:bold;
+    margin:8px 0;
+}
+
+/* TABLE */
+table{
+    width:100%;
+}
+
+td{
+    padding:6px 4px;
+}
+
+/* INPUT */
+input[type=text],
+input[type=number]{
+    width:100%;
+    background:#e7efda;
+    border:1px solid #666;
+    padding:4px;
+}
+
+/* BUTTON */
+button{
+    padding:6px 16px;
+    background:#d0d0d0;
+    border:1px solid #666;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#bfbfbf;
+}
+
+/* KETERANGAN */
+.keterangan{
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* OUTPUT */
+#hasil{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">LATIHAN</div>
+
+<div class="container">
+
+<!-- INPUT -->
+<div class="box">
+    <div class="garis">==============================================================</div>
+    <div class="judul">DATA NILAI MAHASISWA</div>
+    <div class="garis">==============================================================</div>
+
+    <table>
+        <tr>
+            <td width="160">Masukan NIM</td><td>:</td>
+            <td><input type="text" id="nim"></td>
+        </tr>
+        <tr>
+            <td>Nama Mahasiswa</td><td>:</td>
+            <td><input type="text" id="nama"></td>
+        </tr>
+        <tr>
+            <td>Nilai UTS</td><td>:</td>
+            <td><input type="number" id="uts"></td>
+        </tr>
+        <tr>
+            <td>Nilai UAS</td><td>:</td>
+            <td><input type="number" id="uas"></td>
+        </tr>
+        <tr>
+            <td>Nilai Tugas</td><td>:</td>
+            <td><input type="number" id="tugas"></td>
+        </tr>
+        <tr>
+            <td colspan="3" align="center">
+                <button onclick="proses()">Proses</button>
+                <button onclick="resetForm()">Batal</button>
+            </td>
+        </tr>
+    </table>
+
+    <div class="garis">==============================================================</div>
+
+    <div class="keterangan">
+        UTS : 30% &nbsp; UAS : 40% &nbsp; TUGAS : 30% <br>
+        85–100 : A | 70–84 : B | 60–69 : C | 40–59 : D | &lt;40 : E
+    </div>
+</div>
+
+<!-- OUTPUT -->
+<div class="box">
+    <div class="garis">====================================================================================================================</div>
+    <div class="judul">DATA NILAI MAHASISWA</div>
+    <div class="garis">====================================================================================================================</div>
+
+    <div id="hasil">
+        <table>
+            <tr><td width="160">NIM</td><td>:</td><td id="o_nim"></td></tr>
+            <tr><td>Nama Mahasiswa</td><td>:</td><td id="o_nama"></td></tr>
+            <tr><td>Nilai UTS</td><td>:</td><td id="o_uts"></td></tr>
+            <tr><td>Nilai UAS</td><td>:</td><td id="o_uas"></td></tr>
+            <tr><td>Nilai Tugas</td><td>:</td><td id="o_tugas"></td></tr>
+            <tr><td><b>Index</b></td><td>:</td><td><b id="o_index"></b></td></tr>
+        </table>
+    </div>
+
+    <div class="garis">====================================================================================================================</div>
+
+    <div class="keterangan">
+        Buatlah program sederhana untuk menghitung Data Nilai Mahasiswa.<br>
+        Script input dan output boleh dalam satu file atau terpisah.
+    </div>
+</div>
+
+</div>
+
+<script>
+function proses(){
+    let nim = document.getElementById("nim").value;
+    let nama = document.getElementById("nama").value;
+    let uts = Number(document.getElementById("uts").value);
+    let uas = Number(document.getElementById("uas").value);
+    let tugas = Number(document.getElementById("tugas").value);
+
+    let nilai = (0.3*uts) + (0.4*uas) + (0.3*tugas);
+    let index = "";
+
+    if(nilai >= 85) index = "A";
+    else if(nilai >= 70) index = "B";
+    else if(nilai >= 60) index = "C";
+    else if(nilai >= 40) index = "D";
+    else index = "E";
+
+    document.getElementById("o_nim").innerText = nim;
+    document.getElementById("o_nama").innerText = nama;
+    document.getElementById("o_uts").innerText = uts;
+    document.getElementById("o_uas").innerText = uas;
+    document.getElementById("o_tugas").innerText = tugas;
+    document.getElementById("o_index").innerText = index;
+
+    document.getElementById("hasil").style.display = "block";
+}
+
+function resetForm(){
+    location.reload();
+}
+</script>
+
+</body>
+</html>
+
+
+
